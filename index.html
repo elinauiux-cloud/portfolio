@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Elina Vardanyan — UI/UX & Shopify Designer-Developer</title>
-<meta name="description" content="Portfolio of Elina Vardanyan: UI/UX product design case studies, landing pages and Shopify store development." />
+<title>Elina Vardanyan — UI/UX & Product Designer</title>
+<meta name="description" content="Portfolio of Elina Vardanyan: UI/UX product design case studies, landing pages, and scalable design systems." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -86,7 +86,10 @@ section{padding:clamp(80px,12vw,150px) 0}
 .group-title i{font-style:normal;color:var(--acid)}
 
 #work{background:var(--work-bg);color:var(--work-ink)}
-#work .eyebrow,#work .group-title i,#work .num,#work .steps b{color:var(--work-ink)}
+#work .eyebrow, #work .num, #work .steps b{color:var(--work-ink)}
+/* FIX: Ensure group titles are highly visible on light background */
+#work .group-title{color:#000000;font-weight:800}
+#work .group-title i{color:#000000}
 #work em{color:var(--work-ink);text-decoration:underline;text-decoration-color:var(--acid);text-decoration-thickness:.12em;text-underline-offset:.08em}
 #work .group:last-child{margin-bottom:0}
 #work .tag{border-color:var(--work-line);color:var(--work-dim)}
@@ -120,19 +123,7 @@ section{padding:clamp(80px,12vw,150px) 0}
 .card-body{padding:20px 6px 8px}
 .card h3{font-size:1.7rem;margin-bottom:8px}
 .card p{color:var(--dim);font-size:.95rem}
-.card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-
-.shop{display:grid;gap:34px;background:var(--acid);color:var(--acid-ink);padding:clamp(24px,5vw,60px);position:relative;border:1px solid var(--acid)}
-.shop .eyebrow{color:var(--acid-ink)}
-.shop .eyebrow::before{background:var(--acid-ink)}
-.shop h3{font-size:clamp(2.6rem,8vw,5rem)}
-.shop p{color:#2c2c22}
-.shop .tag{border-color:#b8d92e;color:#2c2c22}
-.shop .btn{border-color:var(--acid-ink);background:var(--acid-ink);color:var(--acid)}
-.shop .btn:hover{background:transparent;color:var(--acid-ink);box-shadow:4px 4px 0 var(--acid-ink)}
-.shop-frame{position:relative;border:10px solid var(--acid-ink);background:var(--acid-ink);overflow:hidden;aspect-ratio:4/4.6;cursor:pointer;box-shadow:14px 14px 0 rgba(10,10,10,.25)}
-.shop-frame img{width:100%;height:auto}
-.shop-frame::after{content:"AUTO-SCROLLING PREVIEW";position:absolute;left:12px;bottom:12px;background:var(--acid);color:var(--acid-ink);padding:7px 12px;font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.14em}
+.card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 
 #services{border-top:1px solid var(--line)}
 .services{display:grid;gap:16px}
@@ -179,14 +170,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media (min-width:760px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .skills{grid-template-columns:repeat(3,1fr)}
-  .services{grid-template-columns:repeat(3,1fr)}
+  .services{grid-template-columns:repeat(2,1fr)}
   .case{grid-template-columns:1.15fr 1fr;gap:60px}
   .case:nth-child(even) .case-media{order:2}
-  .shop{grid-template-columns:1.1fr 1fr;align-items:center}
 }
 @media (min-width:960px){
+  .services{grid-template-columns:repeat(2,1fr)} /* Adjusted for 4 items */
   .nav ul{display:flex}.burger{display:none}.nav-cta{display:inline-flex}
   .mobile-menu{display:none}
+}
+@media (min-width:1100px){
+  .services{grid-template-columns:repeat(4,1fr)} /* 4 items in a row on large screens */
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important}
@@ -221,9 +215,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow">UI/UX &amp; Shopify Designer-Developer</span>
+      <span class="eyebrow">UI/UX &amp; Product Designer</span>
       <h1>Hi, I'm Elina.<br/>I <span class="rotator" aria-live="polite"><span>design</span></span><br/>digital things.</h1>
-      <p class="lead">I turn research into sharp, human interfaces and build them into Shopify stores that sell — from Figma to a store that's ready to launch.</p>
+      <p class="lead">I turn research into sharp, human interfaces and build scalable design systems — from initial concept to high-fidelity prototypes ready for development.</p>
       <div class="hero-ctas">
         <a href="#work" class="btn btn-acid">View my work</a>
         <a href="mailto:elina.uiux@gmail.com" class="btn btn-ghost">Get in touch</a>
@@ -237,8 +231,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      <span>Shopify Development</span><span>UX Research</span><span>Figma to Shopify</span><span>Design Systems</span><span>Landing Pages</span><span>Prototyping</span><span>Liquid Sections</span><span>Mobile-First</span>
-      <span>Shopify Development</span><span>UX Research</span><span>Figma to Shopify</span><span>Design Systems</span><span>Landing Pages</span><span>Prototyping</span><span>Liquid Sections</span><span>Mobile-First</span>
+      <span>Product Design</span><span>UX Research</span><span>Design Systems</span><span>Landing Pages</span><span>Prototyping</span><span>User Flows</span><span>Wireframing</span><span>Mobile-First</span>
+      <span>Product Design</span><span>UX Research</span><span>Design Systems</span><span>Landing Pages</span><span>Prototyping</span><span>User Flows</span><span>Wireframing</span><span>Mobile-First</span>
     </div>
   </div>
 
@@ -253,12 +247,36 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="group">
         <h3 class="group-title"><i>01 /</i> Case Studies</h3>
 
+        <!-- Poplar.Money moved to first place -->
         <article class="case reveal">
-          <div class="case-media" data-open="Pairbe.png" data-title="Pairbe">
-            <img src="Pairbe.png" alt="Pairbe case study" width="800" height="500" loading="eager" fetchpriority="high" decoding="async"/>
+          <div class="case-media" data-open="Poplar.Money.png" data-title="Poplar.Money">
+            <img src="Poplar.Money.png" alt="Poplar.Money case study" width="800" height="500" loading="eager" fetchpriority="high" decoding="async"/>
           </div>
           <div>
-            <span class="num">01 — Mobile app · Social</span>
+            <span class="num">01 — Fintech · Crypto</span>
+            <h3>Poplar.Money</h3>
+            <p class="desc">A secure, user-friendly platform for depositing and withdrawing crypto, built for beginners and experienced investors alike.</p>
+            <ul class="steps">
+              <li><b>Research</b><span>Beginners feared mistakes; experts wanted speed.</span></li>
+              <li><b>Solution</b><span>Step-by-step transactions with clear confirmations and trust signals.</span></li>
+              <li><b>Outcome</b><span>Confident, error-proof deposit and withdrawal flows.</span></li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Fintech UX</span><span class="tag">Security flows</span><span class="tag">Design system</span><span class="tag">Responsive</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-acid btn-sm" data-open="Poplar.Money.png" data-title="Poplar.Money">Open case study</button>
+              <a href="https://www.figma.com/design/DjMn9i1hfkViuRKnVOT4bF/Poplar--new-layout-?node-id=696-142697&t=PyBIwGu9DChE69Z8-1" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">View Figma file</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case-media" data-open="Pairbe.png" data-title="Pairbe">
+            <img src="Pairbe.png" alt="Pairbe case study" width="800" height="500" loading="lazy" fetchpriority="low" decoding="async"/>
+          </div>
+          <div>
+            <span class="num">02 — Mobile app · Social</span>
             <h3>Pairbe</h3>
             <p class="desc">A social network app that uses geolocation and psychological tests to connect like-minded people nearby.</p>
             <ul class="steps">
@@ -275,10 +293,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
         <article class="case reveal">
           <div class="case-media" data-open="Stufizz.png" data-title="Stufizz">
-            <img src="Stufizz.png" alt="Stufizz case study" width="800" height="500" loading="eager" fetchpriority="high" decoding="async"/>
+            <img src="Stufizz.png" alt="Stufizz case study" width="800" height="500" loading="lazy" fetchpriority="low" decoding="async"/>
           </div>
           <div>
-            <span class="num">02 — Web &amp; app · Marketplace</span>
+            <span class="num">03 — Web &amp; app · Marketplace</span>
             <h3>Stufizz</h3>
             <p class="desc">A bartering platform that lets users connect and trade items within their local communities.</p>
             <ul class="steps">
@@ -295,10 +313,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
         <article class="case reveal">
           <div class="case-media" data-open="Inflow.png" data-title="Inflow Music">
-            <img src="Inflow.png" alt="Inflow Music case study" width="800" height="500" loading="lazy" decoding="async"/>
+            <img src="Inflow.png" alt="Inflow Music case study" width="800" height="500" loading="lazy" fetchpriority="low" decoding="async"/>
           </div>
           <div>
-            <span class="num">03 — Web3 · Music</span>
+            <span class="num">04 — Web3 · Music</span>
             <h3>Inflow Music</h3>
             <p class="desc">A social token platform that lets artists launch their own tokens and NFTs and build closer ties with fans.</p>
             <ul class="steps">
@@ -315,10 +333,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
         <article class="case reveal">
           <div class="case-media" data-open="Moody.png" data-title="Moody">
-            <img src="Moody.png" alt="Moody case study" width="800" height="500" loading="lazy" decoding="async"/>
+            <img src="Moody.png" alt="Moody case study" width="800" height="500" loading="lazy" fetchpriority="low" decoding="async"/>
           </div>
           <div>
-            <span class="num">04 — AI · Music player</span>
+            <span class="num">05 — AI · Music player</span>
             <h3>Moody</h3>
             <p class="desc">An AI-native music player where a sentence replaces the search bar. Describe a feeling, get the perfect soundtrack.</p>
             <ul class="steps">
@@ -332,26 +350,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
             <button class="btn btn-acid btn-sm" data-open="Moody.png" data-title="Moody">Open case study</button>
           </div>
         </article>
-
-        <article class="case reveal">
-          <div class="case-media" data-open="Poplar.Money.png" data-title="Poplar.Money">
-            <img src="Poplar.Money.png" alt="Poplar.Money case study" width="800" height="500" loading="lazy" decoding="async"/>
-          </div>
-          <div>
-            <span class="num">05 — Fintech · Crypto</span>
-            <h3>Poplar.Money</h3>
-            <p class="desc">A secure, user-friendly platform for depositing and withdrawing crypto, built for beginners and experienced investors alike.</p>
-            <ul class="steps">
-              <li><b>Research</b><span>Beginners feared mistakes; experts wanted speed.</span></li>
-              <li><b>Solution</b><span>Step-by-step transactions with clear confirmations and trust signals.</span></li>
-              <li><b>Outcome</b><span>Confident, error-proof deposit and withdrawal flows.</span></li>
-            </ul>
-            <div class="tags">
-              <span class="tag">Fintech UX</span><span class="tag">Security flows</span><span class="tag">Design system</span><span class="tag">Responsive</span>
-            </div>
-            <button class="btn btn-acid btn-sm" data-open="Poplar.Money.png" data-title="Poplar.Money">Open case study</button>
-          </div>
-        </article>
       </div>
 
       <div class="group">
@@ -360,7 +358,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
           <article class="card reveal">
             <div class="thumb" data-open="Goblin.png" data-title="Space Goblin">
-              <img src="Goblin.png" alt="Space Goblin landing page" width="800" height="500" loading="lazy" decoding="async"/>
+              <img src="Goblin.png" alt="Space Goblin landing page" width="800" height="500" loading="lazy" fetchpriority="low" decoding="async"/>
             </div>
             <div class="card-body">
               <h3>Space Goblin</h3>
@@ -376,7 +374,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
           <article class="card reveal">
             <div class="thumb" data-open="MOODY-Landing-Page.png" data-title="MOODY Landing Page">
-              <img src="MOODY-Landing-Page.png" alt="MOODY landing page" width="800" height="500" loading="lazy" decoding="async"/>
+              <img src="MOODY-Landing-Page.png" alt="MOODY landing page" width="800" height="500" loading="lazy" fetchpriority="low" decoding="async"/>
             </div>
             <div class="card-body">
               <h3>MOODY — Landing Page</h3>
@@ -393,7 +391,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
           <article class="card reveal">
             <div class="thumb" data-open="Kimono.png" data-title="KIMONO">
-              <img src="Kimono.png" alt="KIMONO landing page" width="800" height="500" loading="lazy" decoding="async"/>
+              <img src="Kimono.png" alt="KIMONO landing page" width="800" height="500" loading="lazy" fetchpriority="low" decoding="async"/>
             </div>
             <div class="card-body">
               <h3>KIMONO</h3>
@@ -410,7 +408,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
           <article class="card reveal">
             <div class="thumb" data-open="Subliminator.png" data-title="Subliminator">
-              <img src="Subliminator.png" alt="Subliminator landing page" width="800" height="500" loading="lazy" decoding="async"/>
+              <img src="Subliminator.png" alt="Subliminator landing page" width="800" height="500" loading="lazy" fetchpriority="low" decoding="async"/>
             </div>
             <div class="card-body">
               <h3>Subliminator</h3>
@@ -429,27 +427,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
   </section>
 
-  <section id="shopify">
-    <div class="wrap">
-      <div class="group">
-        <h3 class="group-title"><i>03 /</i> Shopify Store</h3>
-        <div class="shop reveal">
-          <div>
-            <span class="eyebrow">Shopify · Women's activewear</span>
-            <h3 style="margin:16px 0 18px">Neverlate</h3>
-            <p>Neverlate creates women's activewear for fitness, yoga, Pilates, running, dance and everyday movement — combining thoughtful design, functionality and contemporary style.</p>
-            <div class="tags">
-              <span class="tag">Store setup</span><span class="tag">Theme customization</span><span class="tag">Liquid sections</span><span class="tag">Product pages</span><span class="tag">Mobile-first</span><span class="tag">App integration</span>
-            </div>
-            <button class="btn" data-open="Neverlate.png" data-title="Neverlate — Shopify store">View the store</button>
-          </div>
-          <div class="shop-frame" data-open="Neverlate.png" data-title="Neverlate — Shopify store">
-            <img src="Neverlate.png" alt="Neverlate Shopify store preview" width="600" height="690" loading="lazy" decoding="async"/>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Shopify section removed as requested -->
 
   <section id="services">
     <div class="wrap">
@@ -460,7 +438,45 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="services">
         <article class="service reveal">
           <span class="snum">01</span>
-          <h3>Shopify store setup</h3>
+          <h3>Product Design &amp; Systems</h3>
+          <p>End-to-end product design, from discovery to scalable design systems ready for development.</p>
+          <ul>
+            <li>User research &amp; personas</li>
+            <li>Design systems &amp; component libraries</li>
+            <li>User flows &amp; information architecture</li>
+            <li>High-fidelity prototyping</li>
+            <li>Developer handoff</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost btn-sm">Let's talk</a>
+        </article>
+        <article class="service reveal">
+          <span class="snum">02</span>
+          <h3>UI/UX Audit</h3>
+          <p>Comprehensive evaluation of your existing product to uncover friction points and opportunities for improvement.</p>
+          <ul>
+            <li>Heuristic evaluation</li>
+            <li>Usability testing</li>
+            <li>Conversion rate optimization</li>
+            <li>Accessibility review</li>
+            <li>Actionable recommendations</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost btn-sm">Let's talk</a>
+        </article>
+        <article class="service reveal">
+          <span class="snum">03</span>
+          <h3>UI Design &amp; Landing Pages</h3>
+          <p>Sharp, responsive interfaces and landing pages built to convert and elevate your brand.</p>
+          <ul>
+            <li>Wireframes &amp; prototypes</li>
+            <li>UI design &amp; design systems</li>
+            <li>Responsive web design</li>
+            <li>Conversion-focused landing pages</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost btn-sm">Let's talk</a>
+        </article>
+        <article class="service reveal">
+          <span class="snum">04</span>
+          <h3>Shopify Store Setup</h3>
           <p>A store that looks like your brand and is ready to sell, from first sketch to launch day.</p>
           <ul>
             <li>Store setup &amp; theme customization</li>
@@ -468,31 +484,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
             <li>Figma to Shopify builds</li>
             <li>App integration</li>
             <li>Product page optimization</li>
-          </ul>
-          <a href="#contact" class="btn btn-ghost btn-sm">Let's talk</a>
-        </article>
-        <article class="service reveal">
-          <span class="snum">02</span>
-          <h3>UX research &amp; strategy</h3>
-          <p>Clear answers about your users before a single screen is designed.</p>
-          <ul>
-            <li>User research &amp; personas</li>
-            <li>Empathy mapping</li>
-            <li>Customer journey maps</li>
-            <li>User flows</li>
-            <li>Information architecture</li>
-          </ul>
-          <a href="#contact" class="btn btn-ghost btn-sm">Let's talk</a>
-        </article>
-        <article class="service reveal">
-          <span class="snum">03</span>
-          <h3>UI design &amp; landing pages</h3>
-          <p>Sharp, responsive interfaces and landing pages built to convert.</p>
-          <ul>
-            <li>Wireframes &amp; prototypes</li>
-            <li>UI design &amp; design systems</li>
-            <li>Responsive web design</li>
-            <li>Conversion-focused landing pages</li>
           </ul>
           <a href="#contact" class="btn btn-ghost btn-sm">Let's talk</a>
         </article>
@@ -508,21 +499,21 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       </div>
       <div class="skills">
         <div class="skill-box reveal">
-          <h3><i>[01]</i> Shopify &amp; E-commerce</h3>
-          <div class="pills">
-            <span class="pill">Store Setup</span><span class="pill">Theme Customization</span><span class="pill">Liquid Sections</span><span class="pill">Figma to Shopify</span><span class="pill">Store Redesign</span><span class="pill">Product Optimization</span><span class="pill">App Integration</span><span class="pill">Mobile-First</span>
-          </div>
-        </div>
-        <div class="skill-box reveal">
-          <h3><i>[02]</i> UI/UX &amp; Product</h3>
+          <h3><i>[01]</i> UI/UX &amp; Product</h3>
           <div class="pills">
             <span class="pill">User Research</span><span class="pill">Personas</span><span class="pill">Empathy Mapping</span><span class="pill">Journey Maps</span><span class="pill">User Flows</span><span class="pill">Information Architecture</span><span class="pill">Wireframing</span><span class="pill">UI Design</span><span class="pill">Design Systems</span><span class="pill">Responsive Design</span>
           </div>
         </div>
         <div class="skill-box reveal">
-          <h3><i>[03]</i> Tools</h3>
+          <h3><i>[02]</i> Tools</h3>
           <div class="pills">
-            <span class="pill">Figma</span><span class="pill">Adobe XD</span><span class="pill">Photoshop</span><span class="pill">Illustrator</span><span class="pill">Overflow</span><span class="pill">Shopify</span><span class="pill">Lovable</span><span class="pill">Claude</span>
+            <span class="pill">Figma</span><span class="pill">Adobe XD</span><span class="pill">Photoshop</span><span class="pill">Illustrator</span><span class="pill">Overflow</span><span class="pill">Lovable</span><span class="pill">Claude</span>
+          </div>
+        </div>
+        <div class="skill-box reveal">
+          <h3><i>[03]</i> Shopify &amp; E-commerce</h3>
+          <div class="pills">
+            <span class="pill">Store Setup</span><span class="pill">Theme Customization</span><span class="pill">Liquid Sections</span><span class="pill">Figma to Shopify</span><span class="pill">Store Redesign</span><span class="pill">Product Optimization</span><span class="pill">App Integration</span><span class="pill">Mobile-First</span>
           </div>
         </div>
       </div>
